@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elementos de Circuitos Eléctricos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #f5f1e8;
+            color: #4a3c31;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .book-container {
+            display: flex;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+            background-color: #fff;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(to bottom, #8b7355, #6d5d4b);
+            color: #f5f1e8;
+            padding: 2rem 1rem;
+            overflow-y: auto;
+            border-right: 1px solid #a9927a;
+            position: relative;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 2rem 3rem;
+            overflow-y: auto;
+            background-color: #f9f7f2;
+            position: relative;
+        }
+        
+        .content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect width="100" height="100" fill="%234a3c31"/></svg>');
+            pointer-events: none;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #d4c4a8;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            color: #5d4c3c;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7a6856;
+            font-style: italic;
+        }
+        
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .menu-btn {
+            background-color: #a9927a;
+            color: #f5f1e8;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-align: left;
+            border-left: 4px solid #8b7355;
+        }
+        
+        .menu-btn:hover {
+            background-color: #8b7355;
+            transform: translateX(5px);
+        }
+        
+        .menu-btn.active {
+            background-color: #6d5d4b;
+            border-left: 4px solid #d4c4a8;
+        }
+        
+        .element-section {
+            display: none;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0d6c5;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .element-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #5d4c3c;
+            border-bottom: 2px solid #a9927a;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            font-size: 2rem;
+        }
+        
+        h3 {
+            color: #7a6856;
+            margin: 1.5rem 0 0.5rem;
+            font-style: italic;
+            font-size: 1.4rem;
+        }
+        
+        p, ul, ol {
+            margin-bottom: 1.2rem;
+            color: #4a3c31;
+            line-height: 1.7;
+        }
+        
+        ul, ol {
+            padding-left: 1.8rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .formula {
+            background-color: #f5f1e8;
+            padding: 1.2rem;
+            border-left: 4px solid #a9927a;
+            margin: 1.2rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #5d4c3c;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .bibliography {
+            background-color: #fff;
+            color: #4a3c31;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            border: 1px solid #e0d6c5;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .bibliography h2 {
+            color: #5d4c3c;
+            border-bottom: 2px solid #a9927a;
+        }
+        
+        .bibliography h3 {
+            color: #7a6856;
+            margin-top: 1.5rem;
+        }
+        
+        .bibliography ul {
+            color: #4a3c31;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            background-color: #5d4c3c;
+            color: #f5f1e8;
+            border-radius: 8px;
+            border: 1px solid #7a6856;
+        }
+        
+        .page-number {
+            position: absolute;
+            bottom: 1rem;
+            right: 2rem;
+            color: #a9927a;
+            font-style: italic;
+        }
+        
+        .chapter-title {
+            font-size: 1.8rem;
+            color: #5d4c3c;
+            margin-bottom: 1rem;
+            font-style: italic;
+            border-left: 4px solid #a9927a;
+            padding-left: 1rem;
+        }
+        
+        /* Estilo para las citas */
+        blockquote {
+            border-left: 4px solid #a9927a;
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #7a6856;
+        }
+        
+        /* Efecto de página de libro */
+        .content::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            background: linear-gradient(to right, rgba(0,0,0,0.05), rgba(0,0,0,0.1));
+            pointer-events: none;
+        }
+        
+        /* Botón de menú móvil */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            background-color: #8b7355;
+            color: #f5f1e8;
+            border: none;
+            padding: 0.7rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .book-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+                position: fixed;
+                height: 100vh;
+                z-index: 999;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .menu {
+                flex-direction: column;
+            }
+            
+            .menu-btn {
+                text-align: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .content {
+                padding: 1rem;
+                padding-top: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="mobile-menu-btn" onclick="toggleMenu()">☰ Menú</button>
+    
+    <div class="book-container">
+        <div class="sidebar" id="sidebar">
+            <div class="menu">
+                <button class="menu-btn active" onclick="showSection('resistor')">Resistores</button>
+                <button class="menu-btn" onclick="showSection('capacitor')">Capacitores</button>
+                <button class="menu-btn" onclick="showSection('inductor')">Inductores</button>
+                <button class="menu-btn" onclick="showSection('diode')">Diodos</button>
+                <button class="menu-btn" onclick="showSection('transistor')">Transistores</button>
+                <button class="menu-btn" onclick="showSection('bibliography')">Bibliografía</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Sección de Resistores -->
+            <div id="resistor" class="element-section active">
+                <header>
+                    <h1>Elementos de Circuitos Eléctricos</h1>
+                    <p class="subtitle">Una guía completa sobre componentes electrónicos fundamentales</p>
+                </header>
+                
+                <div class="chapter-title">Capítulo 1: Resistores</div>
+                
+                <h3><i>¿Qué es?</i></h3>
+                <p>Un resistor o resistencia es un componente eléctrico que se opone al paso de la corriente eléctrica. Su función principal es limitar la cantidad de corriente que fluye por un circuito, convertir la energía eléctrica en energía térmica (efecto Joule) y dividir tensiones.</p>
+                
+                <h3><i>¿Cuántos existen?</i></h3>
+                <p>Existen diversos tipos de resistores clasificados según su construcción, material y aplicación:</p>
+                <ul>
+                    <li>Resistores de composición de carbono</li>
+                    <li>Resistores de película de carbono</li>
+                    <li>Resistores de película metálica</li>
+                    <li>Resistores bobinados</li>
+                    <li>Resistores variables (potenciómetros y reóstatos)</li>
+                    <li>Resistores dependientes de la temperatura (termistores)</li>
+                    <li>Resistores dependientes de la luz (LDR)</li>
+                    <li>Resistores dependientes del voltaje (varistores)</li>
+                </ul>
+                
+                <h3><i>¿Qué leyes la rigen?</i></h3>
+                <p>Las resistencias se rigen principalmente por:</p>
+                <ul>
+                    <li>Ley de Ohm</li>
+                    <li>Leyes de Kirchhoff</li>
+                    <li>Ley de Joule</li>
+                </ul>
+                
+                <h3><i>Ley de Ohm</i></h3>
+                <p>La Ley de Ohm establece que la corriente que circula por un conductor es directamente proporcional al voltaje aplicado e inversamente proporcional a la resistencia del conductor.</p>
+                
+                <h3><i>Fórmula</i></h3>
+                <div class="formula">V = I × R</div>
+                <p>Donde:</p>
+                <ul>
+                    <li>V = Voltaje (en voltios)</li>
+                    <li>I = Corriente (en amperios)</li>
+                    <li>R = Resistencia (en ohmios)</li>
+                </ul>
+                
+                <h3><i>Un ejemplo</i></h3>
+                <p>Si tenemos un resistor de 100 ohmios conectado a una batería de 9 voltios, la corriente que circulará por el resistor será:</p>
+                <div class="formula">I = V / R = 9V / 100Ω = 0.09 A (90 mA)</div>
+                
+                <h3><i>Como son en serie y en paralelo</i></h3>
+                <p><strong>En serie:</strong> La resistencia total es la suma de todas las resistencias individuales.</p>
+                <div class="formula">R_total = R₁ + R₂ + R₃ + ...</div>
+                
+                <p><strong>En paralelo:</strong> El inverso de la resistencia total es igual a la suma de los inversos de las resistencias individuales.</p>
+                <div class="formula">1/R_total = 1/R₁ + 1/R₂ + 1/R₃ + ...</div>
+                
+                <div class="page-number">1</div>
+            </div>
+            
+            <!-- Sección de Capacitores -->
+            <div id="capacitor" class="element-section">
+                <header>
+                    <h1>Elementos de Circuitos Eléctricos</h1>
+                    <p class="subtitle">Una guía completa sobre componentes electrónicos fundamentales</p>
+                </header>
+                
+                <div class="chapter-title">Capítulo 2: Capacitores</div>
+                
+                <h3><i>¿Qué es?</i></h3>
+                <p>Un capacitor o condensador es un componente eléctrico que almacena energía en forma de campo eléctrico. Está formado por dos placas conductoras separadas por un material dieléctrico (aislante).</p>
+                
+                <h3><i>¿Cuántos existen?</i></h3>
+                <p>Existen diversos tipos de capacitores clasificados según su dieléctrico, construcción y aplicación:</p>
+                <ul>
+                    <li>Capacitores cerámicos</li>
+                    <li>Capacitores electrolíticos (de aluminio y tantalio)</li>
+                    <li>Capacitores de película (polipropileno, poliéster)</li>
+                    <li>Capacitores de mica</li>
+                    <li>Capacitores variables</li>
+                    <li>Supercapacitores</li>
+                </ul>
+                
+                <h3><i>¿Qué leyes la rigen?</i></h3>
+                <p>Los capacitores se rigen principalmente por:</p>
+                <ul>
+                    <li>Leyes de Kirchhoff</li>
+                    <li>Ecuaciones de carga y descarga de capacitores</li>
+                    <li>Relación entre corriente y voltaje en capacitores</li>
+                </ul>
+                
+                <h3><i>Ley de Ohm</i></h3>
+                <p>Para capacitores en circuitos de corriente alterna, se utiliza el concepto de reactancia capacitiva (Xc), que es análogo a la resistencia:</p>
+                <div class="formula">Xc = 1 / (2πfC)</div>
+                <p>Donde f es la frecuencia y C es la capacitancia.</p>
+                
+                <h3><i>Fórmula</i></h3>
+                <p>La capacitancia se define como:</p>
+                <div class="formula">C = Q / V</div>
+                <p>Donde:</p>
+                <ul>
+                    <li>C = Capacitancia (en faradios)</li>
+                    <li>Q = Carga almacenada (en culombios)</li>
+                    <li>V = Voltaje entre placas (en voltios)</li>
+                </ul>
+                
+                <h3><i>Un ejemplo</i></h3>
+                <p>Un capacitor de 100μF conectado a una fuente de 12V almacenará una carga de:</p>
+                <div class="formula">Q = C × V = 100×10⁻⁶ F × 12V = 1.2×10⁻³ C (1.2 mC)</div>
+                
+                <h3><i>Como son en serie y en paralelo</i></h3>
+                <p><strong>En serie:</strong> El inverso de la capacitancia total es igual a la suma de los inversos de las capacitancias individuales.</p>
+                <div class="formula">1/C_total = 1/C₁ + 1/C₂ + 1/C₃ + ...</div>
+                
+                <p><strong>En paralelo:</strong> La capacitancia total es la suma de todas las capacitancias individuales.</p>
+                <div class="formula">C_total = C₁ + C₂ + C₃ + ...</div>
+                
+                <div class="page-number">2</div>
+            </div>
+            
+            <!-- Sección de Inductores -->
+            <div id="inductor" class="element-section">
+                <header>
+                    <h1>Elementos de Circuitos Eléctricos</h1>
+                    <p class="subtitle">Una guía completa sobre componentes electrónicos fundamentales</p>
+                </header>
+                
+                <div class="chapter-title">Capítulo 3: Inductores</div>
+                
+                <h3><i>¿Qué es?</i></h3>
+                <p>Un inductor o bobina es un componente eléctrico que almacena energía en forma de campo magnético. Consiste en un alambre conductor enrollado en forma de hélice (bobina).</p>
+                
+                <h3><i>¿Cuántos existen?</i></h3>
+                <p>Existen diversos tipos de inductores clasificados según su núcleo, construcción y aplicación:</p>
+                <ul>
+                    <li>Inductores de núcleo de aire</li>
+                    <li>Inductores de núcleo de ferrita</li>
+                    <li>Inductores de núcleo de hierro</li>
+                    <li>Inductores toroidales</li>
+                    <li>Inductores variables</li>
+                    <li>Transformadores</li>
+                </ul>
+                
+                <h3><i>¿Qué leyes la rigen?</i></h3>
+                <p>Los inductores se rigen principalmente por:</p>
+                <ul>
+                    <li>Leyes de Kirchhoff</li>
+                    <li>Ley de Faraday</li>
+                    <li>Ley de Lenz</li>
+                </ul>
+                
+                <h3><i>Ley de Ohm</i></h3>
+                <p>Para inductores en circuitos de corriente alterna, se utiliza el concepto de reactancia inductiva (XL), que es análogo a la resistencia:</p>
+                <div class="formula">XL = 2πfL</div>
+                <p>Donde f es la frecuencia y L es la inductancia.</p>
+                
+                <h3><i>Fórmula</i></h3>
+                <p>La relación entre voltaje y corriente en un inductor es:</p>
+                <div class="formula">V = L × di/dt</div>
+                <p>Donde:</p>
+                <ul>
+                    <li>V = Voltaje (en voltios)</li>
+                    <li>L = Inductancia (en henrios)</li>
+                    <li>di/dt = Tasa de cambio de la corriente (en A/s)</li>
+                </ul>
+                
+                <h3><i>Un ejemplo</i></h3>
+                <p>Si la corriente a través de un inductor de 10mH cambia de 0 a 1A en 0.01 segundos, el voltaje inducido será:</p>
+                <div class="formula">V = L × di/dt = 0.01H × (1A / 0.01s) = 1V</div>
+                
+                <h3><i>Como son en serie y en paralelo</i></h3>
+                <p><strong>En serie:</strong> La inductancia total es la suma de todas las inductancias individuales (si no hay acoplamiento magnético).</p>
+                <div class="formula">L_total = L₁ + L₂ + L₃ + ...</div>
+                
+                <p><strong>En paralelo:</strong> El inverso de la inductancia total es igual a la suma de los inversos de las inductancias individuales (si no hay acoplamiento magnético).</p>
+                <div class="formula">1/L_total = 1/L₁ + 1/L₂ + 1/L₃ + ...</div>
+                
+                <div class="page-number">3</div>
+            </div>
+            
+            <!-- Sección de Diodos -->
+            <div id="diode" class="element-section">
+                <header>
+                    <h1>Elementos de Circuitos Eléctricos</h1>
+                    <p class="subtitle">Una guía completa sobre componentes electrónicos fundamentales</p>
+                </header>
+                
+                <div class="chapter-title">Capítulo 4: Diodos</div>
+                
+                <h3><i>¿Qué es?</i></h3>
+                <p>Un diodo es un componente semiconductor que permite el flujo de corriente eléctrica en una sola dirección. Está formado por la unión de un material semiconductor tipo P y tipo N.</p>
+                
+                <h3><i>¿Cuántos existen?</i></h3>
+                <p>Existen diversos tipos de diodos clasificados según su construcción y aplicación:</p>
+                <ul>
+                    <li>Diodos rectificadores</li>
+                    <li>Diodos Zener</li>
+                    <li>Diodos LED (diodos emisores de luz)</li>
+                    <li>Diodos Schottky</li>
+                    <li>Diodos Varicap</li>
+                    <li>Fotodiodos</li>
+                    <li>Diodos túnel</li>
+                </ul>
+                
+                <h3><i>¿Qué leyes la rigen?</i></h3>
+                <p>Los diodos se rigen principalmente por:</p>
+                <ul>
+                    <li>Ecuación del diodo ideal</li>
+                    <li>Características de polarización directa e inversa</li>
+                    <li>Leyes de Kirchhoff</li>
+                </ul>
+                
+                <h3><i>Ley de Ohm</i></h3>
+                <p>Para diodos en polarización directa, una vez superado el voltaje umbral (aproximadamente 0.7V para silicio), el diodo se comporta como una resistencia muy pequeña y sigue aproximadamente la Ley de Ohm.</p>
+                
+                <h3><i>Fórmula</i></h3>
+                <p>La ecuación del diodo ideal (ecuación de Shockley) es:</p>
+                <div class="formula">I = Iₛ × (e^(V/(n×Vₜ)) - 1)</div>
+                <p>Donde:</p>
+                <ul>
+                    <li>I = Corriente a través del diodo</li>
+                    <li>Iₛ = Corriente de saturación inversa</li>
+                    <li>V = Voltaje a través del diodo</li>
+                    <li>n = Factor de idealidad (entre 1 y 2)</li>
+                    <li>Vₜ = Voltaje térmico (aproximadamente 26mV a temperatura ambiente)</li>
+                </ul>
+                
+                <h3><i>Un ejemplo</i></h3>
+                <p>Un diodo rectificador de silicio en polarización directa con una caída de voltaje de 0.7V y una corriente de 100mA tendrá una resistencia dinámica aproximada de:</p>
+                <div class="formula">R = V / I = 0.7V / 0.1A = 7Ω</div>
+                
+                <h3><i>Como son en serie y en paralelo</i></h3>
+                <p><strong>En serie:</strong> Los diodos en serie aumentan el voltaje de ruptura total. La corriente es la misma para todos los diodos.</p>
+                
+                <p><strong>En paralelo:</strong> Los diodos en paralelo aumentan la capacidad de corriente total. El voltaje es el mismo para todos los diodos.</p>
+                
+                <div class="page-number">4</div>
+            </div>
+            
+            <!-- Sección de Transistores -->
+            <div id="transistor" class="element-section">
+                <header>
+                    <h1>Elementos de Circuitos Eléctricos</h1>
+                    <p class="subtitle">Una guía completa sobre componentes electrónicos fundamentales</p>
+                </header>
+                
+                <div class="chapter-title">Capítulo 5: Transistores</div>
+                
+                <h3><i>¿Qué es?</i></h3>
+                <p>Un transistor es un dispositivo semiconductor que puede amplificar o conmutar señales electrónicas. Está formado por tres terminales y puede actuar como interruptor o amplificador.</p>
+                
+                <h3><i>¿Cuántos existen?</i></h3>
+                <p>Existen diversos tipos de transistores clasificados según su estructura y principio de funcionamiento:</p>
+                <ul>
+                    <li>Transistores bipolares de unión (BJT)</li>
+                    <li>Transistores de efecto campo (FET)</li>
+                    <li>Transistores de unión bipolar (BJT) - NPN y PNP</li>
+                    <li>Transistores de efecto campo de unión (JFET)</li>
+                    <li>Transistores de efecto campo metal-óxido-semiconductor (MOSFET)</li>
+                    <li>Transistores de unión única (UJT)</li>
+                    <li>Transistores de efecto campo de compuerta aislada (IGFET)</li>
+                </ul>
+                
+                <h3><i>¿Qué leyes la rigen?</i></h3>
+                <p>Los transistores se rigen principalmente por:</p>
+                <ul>
+                    <li>Leyes de Kirchhoff</li>
+                    <li>Ecuaciones de Ebers-Moll (para BJT)</li>
+                    <li>Ecuaciones de Shockley (para FET)</li>
+                    <li>Modelos de pequeña señal</li>
+                </ul>
+                
+                <h3><i>Ley de Ohm</i></h3>
+                <p>En la región activa de un transistor, las corrientes y voltajes siguen relaciones que pueden expresarse de forma similar a la Ley de Ohm, aunque con relaciones más complejas.</p>
+                
+                <h3><i>Fórmula</i></h3>
+                <p>Para un transistor BJT en configuración de emisor común, la relación fundamental es:</p>
+                <div class="formula">I_C = β × I_B</div>
+                <p>Donde:</p>
+                <ul>
+                    <li>I_C = Corriente de colector</li>
+                    <li>I_B = Corriente de base</li>
+                    <li>β = Ganancia de corriente (hFE)</li>
+                </ul>
+                
+                <h3><i>Un ejemplo</i></h3>
+                <p>Un transistor con β=100 y una corriente de base de 10μA tendrá una corriente de colector de:</p>
+                <div class="formula">I_C = β × I_B = 100 × 10μA = 1mA</div>
+                
+                <h3><i>Como son en serie y en paralelo</i></h3>
+                <p><strong>En serie (configuración Darlington):</strong> Dos transistores conectados en configuración Darlington proporcionan una ganancia de corriente muy alta (β_total ≈ β₁ × β₂).</p>
+                
+                <p><strong>En paralelo:</strong> Los transistores en paralelo se utilizan para aumentar la capacidad de corriente. Es importante asegurar una distribución uniforme de corriente mediante resistores de emisor.</p>
+                
+                <div class="page-number">5</div>
+            </div>
+            
+            <!-- Sección de Bibliografía -->
+            <div id="bibliography" class="element-section">
+                <header>
+                    <h1>Elementos de Circuitos Eléctricos</h1>
+                    <p class="subtitle">Una guía completa sobre componentes electrónicos fundamentales</p>
+                </header>
+                
+                <div class="bibliography">
+                    <h2><i>Bibliografía</i></h2>
+                    <p>La información presentada en esta página fue recopilada de las siguientes fuentes:</p>
+                    
+                    <h3><i>Resistores</i></h3>
+                    <ul>
+                        <li>"Resistor" - Wikipedia. Disponible en: https://es.wikipedia.org/wiki/Resistor</li>
+                        <li>"Ley de Ohm" - HyperPhysics. Disponible en: http://hyperphysics.phy-astr.gsu.edu/hbasees/electric/ohmlaw.html</li>
+                        <li>"Resistors in Series and Parallel" - Electronics Tutorials. Disponible en: https://www.electronics-tutorials.ws/resistor/res_3.html</li>
+                    </ul>
+                    
+                    <h3><i>Capacitores</i></h3>
+                    <ul>
+                        <li>"Capacitor" - Wikipedia. Disponible en: https://es.wikipedia.org/wiki/Capacitor</li>
+                        <li>"Capacitors" - All About Circuits. Disponible en: https://www.allaboutcircuits.com/textbook/direct-current/chpt-13/capacitors-and-calculus/</li>
+                        <li>"Capacitors in Series and Parallel" - Electronics Tutorials. Disponible en: https://www.electronics-tutorials.ws/capacitor/cap_5.html</li>
+                    </ul>
+                    
+                    <h3><i>Inductores</i></h3>
+                    <ul>
+                        <li>"Inductor" - Wikipedia. Disponible en: https://es.wikipedia.org/wiki/Inductor</li>
+                        <li>"Inductors" - All About Circuits. Disponible en: https://www.allaboutcircuits.com/textbook/direct-current/chpt-15/introduction-to-inductors-and-inductance/</li>
+                        <li>"Inductors in Series and Parallel" - Electronics Tutorials. Disponible en: https://www.electronics-tutorials.ws/inductor/inductors-in-series-and-parallel.html</li>
+                    </ul>
+                    
+                    <h3><i>Diodos</i></h3>
+                    <ul>
+                        <li>"Diodo" - Wikipedia. Disponible en: https://es.wikipedia.org/wiki/Diodo</li>
+                        <li>"Diodes" - All About Circuits. Disponible en: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/introduction-to-diodes-and-rectifiers/</li>
+                        <li>"The PN Junction Diode" - Electronics Tutorials. Disponible en: https://www.electronics-tutorials.ws/diode/diode_1.html</li>
+                    </ul>
+                    
+                    <h3><i>Transistores</i></h3>
+                    <ul>
+                        <li>"Transistor" - Wikipedia. Disponible en: https://es.wikipedia.org/wiki/Transistor</li>
+                        <li>"Bipolar Junction Transistors" - All About Circuits. Disponible en: https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/bipolar-junction-transistors-bjt/</li>
+                        <li>"Transistor Basics" - Electronics Tutorials. Disponible en: https://www.electronics-tutorials.ws/transistor/tran_1.html</li>
+                    </ul>
+                </div>
+                
+                <div class="page-number">6</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.element-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remover clase active de todos los botones
+            const buttons = document.querySelectorAll('.menu-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada y activar el botón correspondiente
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            // En móviles, cerrar el menú después de seleccionar una opción
+            if (window.innerWidth <= 900) {
+                document.getElementById('sidebar').classList.remove('active');
+            }
+        }
+        
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+        
+        // Cerrar menú al hacer clic fuera de él en dispositivos móviles
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 900 && 
+                !sidebar.contains(event.target) && 
+                !menuBtn.contains(event.target) && 
+                sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
